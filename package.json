@@ -1,0 +1,18 @@
+{
+  "name": "typerush",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tes kecepatan mengetik di browser: mode kata Indonesia & potongan kode, durasi 15/30/60 detik, grafik WPM per detik, dan rekor lokal.",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/style.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/style.css --minify",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

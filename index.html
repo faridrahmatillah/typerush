@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TypeRush — Tes Kecepatan Mengetik</title>
+    <meta
+      name="description"
+      content="TypeRush: tes kecepatan mengetik di browser dengan mode kata Indonesia dan potongan kode, durasi 15/30/60 detik, grafik WPM per detik, dan rekor tersimpan lokal."
+    />
+    <meta name="theme-color" content="#05060c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TypeRush — Tes Kecepatan Mengetik" />
+    <meta property="og:description" content="Seberapa cepat jarimu mengetik? Ukur WPM, akurasi, dan konsistensimu dalam 15/30/60 detik." />
+    <meta property="og:image" content="https://faridrahmatillah.github.io/typerush/assets/preview.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden bg-night-950 font-sans text-slate-100 antialiased selection:bg-violet-500/40">
+    <a
+      href="#tes"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-violet-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-night-950"
+      >Lompat ke tes</a
+    >
+
+    <!-- latar -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#0b0a18] via-night-950 to-[#05060c]"></div>
+      <div class="bg-grid absolute inset-0 opacity-80"></div>
+      <div class="absolute -right-40 -top-44 h-[560px] w-[560px] rounded-full bg-violet-600/25 blur-[140px]"></div>
+      <div class="absolute -bottom-52 -left-36 h-[480px] w-[480px] rounded-full bg-cyan-500/10 blur-[140px]"></div>
+    </div>
+
+    <main class="mx-auto flex min-h-screen w-full max-w-4xl flex-col px-4 py-7 sm:px-6 sm:py-11">
+      <!-- brand -->
+      <header class="flex items-center justify-between gap-4">
+        <a href="./" class="flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/45 bg-violet-500/15">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 text-violet-300" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 2 5 13.5h5.2L9 22l9-12.5h-5.4L13.5 2z" />
+            </svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-xl font-extrabold tracking-tight text-slate-50">TypeRush</span>
+            <span class="block font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">tes kecepatan mengetik</span>
+          </span>
+        </a>
+        <p class="hidden text-right font-mono text-[11px] leading-relaxed text-slate-500 sm:block">
+          kata Indonesia · potongan kode<br />
+          <span class="text-slate-600">rekor tersimpan di browser kamu</span>
+        </p>
+      </header>
+
+      <!-- kartu tes -->
+      <section
+        id="tes"
+        class="mt-7 rounded-3xl border border-line bg-panel/80 p-4 shadow-2xl shadow-black/50 backdrop-blur-sm sm:mt-9 sm:p-6"
+        aria-label="Tes kecepatan mengetik"
+      >
+        <!-- toolbar -->
+        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div id="mode-tabs" role="group" aria-label="Mode teks" class="inline-flex w-fit rounded-xl border border-line bg-night-900/80 p-1">
+            <button
+              type="button"
+              class="mode-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-slate-400 transition hover:text-slate-200 aria-pressed:bg-violet-500/25 aria-pressed:text-violet-100 aria-pressed:ring-1 aria-pressed:ring-violet-400/50"
+              data-mode="words"
+              aria-pressed="true"
+            >
+              Kata Indonesia
+            </button>
+            <button
+              type="button"
+              class="mode-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-slate-400 transition hover:text-slate-200 aria-pressed:bg-violet-500/25 aria-pressed:text-violet-100 aria-pressed:ring-1 aria-pressed:ring-violet-400/50"
+              data-mode="code"
+              aria-pressed="false"
+            >
+              Kode
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div id="duration-tabs" role="group" aria-label="Durasi tes" class="inline-flex rounded-xl border border-line bg-night-900/80 p-1">
+              <button
+                type="button"
+                class="dur-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 transition hover:text-slate-200 aria-pressed:bg-cyan-400/15 aria-pressed:text-cyan-200 aria-pressed:ring-1 aria-pressed:ring-cyan-400/40"
+                data-duration="15"
+                aria-pressed="false"
+              >
+                15s
+              </button>
+              <button
+                type="button"
+                class="dur-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 transition hover:text-slate-200 aria-pressed:bg-cyan-400/15 aria-pressed:text-cyan-200 aria-pressed:ring-1 aria-pressed:ring-cyan-400/40"
+                data-duration="30"
+                aria-pressed="true"
+              >
+                30s
+              </button>
+              <button
+                type="button"
+                class="dur-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 transition hover:text-slate-200 aria-pressed:bg-cyan-400/15 aria-pressed:text-cyan-200 aria-pressed:ring-1 aria-pressed:ring-cyan-400/40"
+                data-duration="60"
+                aria-pressed="false"
+              >
+                60s
+              </button>
+            </div>
+
+            <span
+              id="timer"
+              class="inline-flex min-w-[96px] items-center justify-center rounded-xl border border-line bg-night-900/90 px-3 py-2 font-mono text-xl font-bold tabular-nums text-cyan-300"
+              aria-label="Sisa waktu"
+              >00:30</span
+            >
+          </div>
+        </div>
+
+        <!-- rekor -->
+        <p class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-violet-300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 21h8" />
+            <path d="M12 17v4" />
+            <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+            <path d="M7 6H4v1a3 3 0 0 0 3 3" />
+            <path d="M17 6h3v1a3 3 0 0 1-3 3" />
+          </svg>
+          <span>Rekor <span id="best-label" class="text-slate-300">Kata Indonesia · 30s</span>:</span>
+          <strong id="best-value" class="font-semibold text-slate-500">belum ada</strong>
+        </p>
+
+        <!-- area mengetik / hasil -->
+        <div class="mt-3 rounded-2xl border border-line bg-night-900/70 transition focus-within:border-violet-500/60 focus-within:ring-2 focus-within:ring-violet-500/20">
+          <!-- panel mengetik -->
+          <div id="typing-panel" class="px-4 pb-4 pt-5 sm:px-7 sm:pb-5 sm:pt-7">
+            <div id="typing-viewport" class="typing-viewport">
+              <div id="words" class="typing-words" aria-hidden="true">
+                <span id="caret" class="caret" aria-hidden="true"></span>
+              </div>
+              <textarea
+                id="type-input"
+                class="absolute inset-0 z-10 h-full w-full cursor-text resize-none appearance-none border-0 bg-transparent p-0 text-transparent opacity-0 outline-none"
+                rows="1"
+                aria-label="Area ketik untuk tes kecepatan"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                enterkeyhint="done"
+                wrap="off"
+              ></textarea>
+            </div>
+
+            <p id="typing-hint" class="mt-4 border-t border-line/60 pt-3 font-mono text-[11px] leading-relaxed text-slate-500">
+              Klik area teks, lalu mulai mengetik — timer jalan otomatis.
+            </p>
+          </div>
+
+          <!-- panel hasil -->
+          <div id="results" hidden class="px-4 py-8 text-center sm:px-7" aria-live="polite">
+            <span
+              id="record-badge"
+              hidden
+              class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-amber-200"
+              >✦ Rekor baru!</span
+            >
+            <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-violet-300">Hasil tes</p>
+            <p class="mt-2 text-5xl font-extrabold tracking-tight text-slate-50">
+              <span id="result-wpm">0</span>
+              <span class="align-middle text-lg font-semibold text-slate-400">WPM</span>
+            </p>
+            <p class="mt-2 text-sm text-slate-400">
+              Akurasi <strong id="result-acc" class="font-semibold text-cyan-300">100%</strong>
+              <span class="mx-1.5 text-slate-600">·</span>
+              <span id="result-correct">0</span> huruf benar
+              <span class="mx-1.5 text-slate-600">·</span>
+              <span id="result-errors">0</span> salah ketik
+            </p>
+            <p id="result-best" class="mt-1.5 font-mono text-[11px] text-slate-500"></p>
+
+            <button
+              id="retry-btn"
+              type="button"
+              class="mt-5 inline-flex items-center gap-2 rounded-xl bg-violet-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-violet-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              Ulangi tes
+              <kbd class="rounded-md border border-white/25 bg-black/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold">Enter</kbd>
+            </button>
+            <p class="mt-3 text-xs text-slate-500">atau ganti mode / durasi di atas untuk teks yang baru.</p>
+          </div>
+        </div>
+
+        <!-- statistik + grafik -->
+        <div class="mt-6 grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_264px]">
+          <dl class="grid grid-cols-3 gap-3 sm:gap-5">
+            <div>
+              <dd id="stat-wpm" class="stat-num text-violet-300">0</dd>
+              <dt class="stat-label">WPM</dt>
+            </div>
+            <div>
+              <dd id="stat-acc" class="stat-num text-cyan-300">100%</dd>
+              <dt class="stat-label">AKURASI</dt>
+            </div>
+            <div>
+              <dd id="stat-dur" class="stat-num text-slate-50">30s</dd>
+              <dt class="stat-label">DURASI</dt>
+            </div>
+          </dl>
+
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+              Konsistensi <span class="normal-case tracking-normal text-slate-600">(WPM / detik)</span>
+            </p>
+            <div class="mt-3 h-24">
+              <div id="chart-bars" class="flex h-full items-end gap-[2px]" hidden></div>
+              <p id="chart-empty" class="flex h-full items-center text-xs leading-relaxed text-slate-600">
+                Grafik kecepatan per detik muncul setelah kamu mulai mengetik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="mt-6 rounded-xl border border-rose-400/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-100">
+          TypeRush butuh JavaScript untuk menjalankan tes mengetik. Aktifkan JavaScript di browser kamu, lalu muat ulang halaman ini.
+        </p>
+      </noscript>
+
+      <!-- tips -->
+      <section class="mt-6 grid gap-3 sm:grid-cols-3" aria-label="Tips">
+        <div class="rounded-2xl border border-line/80 bg-night-900/50 p-4">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-violet-300">WPM</p>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">1 kata = 5 karakter benar. Hanya huruf yang tepat yang dihitung.</p>
+        </div>
+        <div class="rounded-2xl border border-line/80 bg-night-900/50 p-4">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-cyan-300">Akurasi</p>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Persentase ketikan benar dari semua tombol yang kamu tekan, termasuk yang dihapus.</p>
+        </div>
+        <div class="rounded-2xl border border-line/80 bg-night-900/50 p-4">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-slate-300">Konsistensi</p>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Grafik WPM tiap detik. Bar yang stabil berarti ritme ketikanmu merata.</p>
+        </div>
+      </section>
+
+      <footer class="mt-auto flex flex-col gap-2 pt-8 font-mono text-[11px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <p>TypeRush · project portofolio Farid Rahmatillah · tanpa server, semua jalan di browser</p>
+        <p>
+          <a class="transition hover:text-violet-300" href="https://github.com/faridrahmatillah/typerush" target="_blank" rel="noopener noreferrer">source code</a>
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
